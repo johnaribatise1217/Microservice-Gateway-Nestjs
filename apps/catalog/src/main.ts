@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { CatalogModule } from './catalog.module';
 import { Logger } from '@nestjs/common';
 import { MicroserviceOptions, Transport } from '@nestjs/microservices';
+import {applyToMicroserviceLayer } from '@app/rpc';
 
 async function bootstrap() {
   process.title = 'catalog'
@@ -23,6 +24,7 @@ async function bootstrap() {
       }
     }
   )
+  applyToMicroserviceLayer(app)
   app.enableShutdownHooks()
   await app.listen()
 
