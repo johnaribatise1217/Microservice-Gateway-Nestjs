@@ -2,7 +2,6 @@ import { RpcErrorPayload } from "@app/rpc/types/rpc.types";
 import { ArgumentsHost, Catch } from "@nestjs/common";
 import { BaseRpcExceptionFilter, RpcException } from "@nestjs/microservices";
 import { Response } from "express";
-import { Observable } from "rxjs";
 
 @Catch(RpcException)
 export class RpcAllExceptionFilter extends BaseRpcExceptionFilter{
@@ -28,9 +27,16 @@ export class RpcAllExceptionFilter extends BaseRpcExceptionFilter{
 
     const payload: RpcErrorPayload = {
       code: "INTERNAL_SERVER",
-      message: "internal server error"
+      message: "internal server error",
+      details: {
+        stack: exception?.stack,
+        message: exception?.message,
+        name: exception?.name,
+        timestamp: new Date().toISOString(),
+        // Include any additional context from the exception
+        ...exception // spread operator to include all exception properties
+      }
     }
-
     return super.catch(new RpcException(payload), host)
   }
 }

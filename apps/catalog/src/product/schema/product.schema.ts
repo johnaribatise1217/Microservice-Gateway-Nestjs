@@ -12,9 +12,9 @@ export class Product{
   description!: string
   @Prop({required: true})
   price!: number
-  @Prop({required: true, enum : ['DRAFT', 'ACTIVE'], default: 'DRAFT'})
+  @Prop({required: false, enum : ['DRAFT', 'ACTIVE'], default: 'DRAFT'})
   status!: ProductStatus
-  @Prop({required: true})
+  @Prop({required: false})
   imageUrl?: string
   @Prop({required: true})
   createdByClerkUserId!: string

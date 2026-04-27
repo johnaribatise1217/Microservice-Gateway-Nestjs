@@ -50,7 +50,7 @@ export class JwtAuthGuard implements CanActivate{
     req.user = user
 
     const requiredRole = this.reflector.getAllAndOverride(REQUIRED_ROLE_KEY, [
-      context.getHandler, context.getClass()
+      context.getHandler(), context.getClass()
     ])
     if(requiredRole === 'admin' && user.role !== 'admin'){
       throw new ForbiddenException('Admin access required')

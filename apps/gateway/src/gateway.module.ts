@@ -6,6 +6,9 @@ import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { UserModule } from './users/user.module';
 import { AuthModule } from './auth/auth.module';
+import { ProductsHttpController } from './products/product.controller';
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import { ResponseInterceptor } from './interceptor/api-response.interceptor';
 
 @Module({
   imports: [
@@ -53,7 +56,10 @@ import { AuthModule } from './auth/auth.module';
       }
     ])
   ],
-  controllers: [GatewayController],
-  providers: [GatewayService],
+  controllers: [GatewayController, ProductsHttpController],
+  providers: [GatewayService, {
+    provide: APP_INTERCEPTOR,
+    useClass: ResponseInterceptor,
+  }],
 })
 export class GatewayModule {}
