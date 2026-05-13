@@ -9,6 +9,7 @@ import { AuthModule } from './auth/auth.module';
 import { ProductsHttpController } from './products/product.controller';
 import { APP_INTERCEPTOR } from '@nestjs/core';
 import { ResponseInterceptor } from './interceptor/api-response.interceptor';
+import { AuthController } from './auth/auth.controller';
 
 @Module({
   imports: [

@@ -29,6 +29,7 @@
       "@app/rpc/*": [
         "libs/rpc/src/*"
       ]
-    }
+    },
+    "types": ["node", "multer"]
   }
 }

@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { HydratedDocument } from "mongoose";
+import crypto from 'crypto'
 
 export type UserDocument = HydratedDocument<User>
 
@@ -10,6 +11,9 @@ export class User{
 
   @Prop({required: true, unique: true})
   email!: string
+
+  @Prop({required: true})
+  password: string
 
   @Prop({required: true})
   name!: string
@@ -25,3 +29,9 @@ export class User{
 }
 
 export const UserSchema = SchemaFactory.createForClass(User)
+                          .pre('save', function(next){
+                            if(!this.isModified('password')){
+                              return next()
+                            }
+                            this.password = crypto.createHash('sha256').update(this.password).digest('hex')
+                          })
